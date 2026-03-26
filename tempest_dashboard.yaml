@@ -1,0 +1,148 @@
+title: Tempest Weather
+views:
+  - title: Weather
+    path: tempest
+    icon: mdi:weather-partly-cloudy
+    badges: []
+    cards:
+
+      # ── Current Conditions ─────────────────────────────────────────────────
+      - type: glance
+        title: Current Conditions
+        columns: 3
+        entities:
+          - entity: sensor.st_00186377_air_temperature
+            name: Temperature
+          - entity: sensor.st_00186377_feels_like
+            name: Feels Like
+          - entity: sensor.st_00186377_dew_point
+            name: Dew Point
+          - entity: sensor.st_00186377_relative_humidity
+            name: Humidity
+          - entity: sensor.st_00186377_station_pressure
+            name: Pressure
+          - entity: sensor.st_00186377_wet_bulb_temperature
+            name: Wet Bulb
+
+      # ── Wind ───────────────────────────────────────────────────────────────
+      - type: glance
+        title: Wind
+        columns: 3
+        entities:
+          - entity: sensor.st_00186377_wind_speed
+            name: Speed
+          - entity: sensor.st_00186377_wind_gust
+            name: Gust
+          - entity: sensor.st_00186377_wind_lull
+            name: Lull
+          - entity: sensor.st_00186377_wind_speed_average
+            name: Avg Speed
+          - entity: sensor.st_00186377_wind_direction
+            name: Direction
+          - entity: sensor.st_00186377_wind_direction_average
+            name: Avg Direction
+
+      # ── Precipitation ──────────────────────────────────────────────────────
+      - type: glance
+        title: Precipitation
+        columns: 3
+        entities:
+          - entity: sensor.st_00186377_precipitation_type
+            name: Type
+          - entity: sensor.st_00186377_precipitation_intensity
+            name: Rain Rate
+          - entity: sensor.st_00186377_precipitation
+            name: Accumulation
+
+      # ── Solar & UV ─────────────────────────────────────────────────────────
+      - type: glance
+        title: Solar & UV
+        columns: 3
+        entities:
+          - entity: sensor.st_00186377_solar_radiation
+            name: Solar Radiation
+          - entity: sensor.st_00186377_uv_index
+            name: UV Index
+          - entity: sensor.st_00186377_illuminance
+            name: Illuminance
+
+      # ── Lightning ──────────────────────────────────────────────────────────
+      - type: glance
+        title: Lightning
+        columns: 2
+        entities:
+          - entity: sensor.st_00186377_lightning_count
+            name: Count (today)
+          - entity: sensor.st_00186377_lightning_average_distance
+            name: Avg Distance
+
+      # ── Air ────────────────────────────────────────────────────────────────
+      - type: glance
+        title: Air
+        columns: 1
+        entities:
+          - entity: sensor.st_00186377_air_density
+            name: Air Density
+
+      # ── History Charts ─────────────────────────────────────────────────────
+      - type: heading
+        heading: History (24h)
+        heading_style: title
+        icon: mdi:chart-line
+
+      - type: history-graph
+        title: Temperature & Dew Point
+        hours_to_show: 24
+        entities:
+          - entity: sensor.st_00186377_air_temperature
+            name: Temperature
+          - entity: sensor.st_00186377_feels_like
+            name: Feels Like
+          - entity: sensor.st_00186377_dew_point
+            name: Dew Point
+
+      - type: history-graph
+        title: Humidity & Pressure
+        hours_to_show: 24
+        entities:
+          - entity: sensor.st_00186377_relative_humidity
+            name: Humidity
+          - entity: sensor.st_00186377_station_pressure
+            name: Pressure
+
+      - type: history-graph
+        title: Wind Speed & Gusts
+        hours_to_show: 24
+        entities:
+          - entity: sensor.st_00186377_wind_speed
+            name: Speed
+          - entity: sensor.st_00186377_wind_gust
+            name: Gust
+          - entity: sensor.st_00186377_wind_lull
+            name: Lull
+          - entity: sensor.st_00186377_wind_speed_average
+            name: Average
+
+      - type: history-graph
+        title: Precipitation Intensity
+        hours_to_show: 24
+        entities:
+          - entity: sensor.st_00186377_precipitation_intensity
+            name: Rain Rate
+
+      - type: history-graph
+        title: Solar Radiation & UV
+        hours_to_show: 24
+        entities:
+          - entity: sensor.st_00186377_solar_radiation
+            name: Solar Radiation
+          - entity: sensor.st_00186377_uv_index
+            name: UV Index
+
+      # ── Station Info ───────────────────────────────────────────────────────
+      - type: entities
+        title: Station Info
+        entities:
+          - entity: sensor.st_00186377_battery_voltage
+            name: Battery Voltage
+            icon: mdi:battery
