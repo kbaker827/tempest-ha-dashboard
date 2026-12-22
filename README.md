@@ -1,5 +1,7 @@
 # Tempest Weather Station Dashboard for Home Assistant
 
+[![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/goofoo)
+
 A clean Home Assistant Lovelace dashboard for the [WeatherFlow Tempest](https://weatherflow.com/tempest-weather-system/) weather station.
 
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-compatible-blue?logo=home-assistant)
